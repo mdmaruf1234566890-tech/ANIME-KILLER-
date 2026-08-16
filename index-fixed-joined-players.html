@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Broken Heart Tournament</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#070a10;
+  color:#fff;
+  min-height:100vh;
+}
+
+header{
+  background:#101722;
+  border-bottom:1px solid #273247;
+  padding:15px;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+
+.nav{
+  max-width:720px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:18px;
+  font-weight:bold;
+}
+
+.home-btn{
+  border:1px solid #2b394f;
+  background:#151e2b;
+  color:white;
+  padding:8px 13px;
+  border-radius:9px;
+  cursor:pointer;
+}
+
+.container{
+  max-width:720px;
+  margin:auto;
+  padding:15px;
+}
+
+/* HOME HERO */
+
+.hero{
+  background:linear-gradient(135deg,#101b2c,#122b38);
+  border:1px solid #294256;
+  border-radius:18px;
+  padding:28px 20px;
+  margin-bottom:18px;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:27px;
+  margin-bottom:9px;
+}
+
+.hero p{
+  color:#9ba8bb;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.hero-btn{
+  margin-top:18px;
+  border:0;
+  background:#00d9ff;
+  color:#001015;
+  padding:12px 22px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* STATS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-bottom:20px;
+}
+
+.stat{
+  background:#111824;
+  border:1px solid #263143;
+  border-radius:12px;
+  padding:13px 7px;
+  text-align:center;
+}
+
+.stat strong{
+  display:block;
+  font-size:19px;
+}
+
+.stat span{
+  color:#77849a;
+  font-size:10px;
+}
+
+/* SECTION */
+
+.section-title{
+  margin:18px 0 12px;
+  font-size:18px;
+}
+
+/* CATEGORY */
+
+.categories{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.category{
+  background:#111824;
+  border:1px solid #263143;
+  border-radius:14px;
+  padding:18px 10px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.category:hover{
+  border-color:#00d9ff;
+  transform:translateY(-2px);
+}
+
+.category:active{
+  transform:scale(.97);
+}
+
+.category .icon{
+  font-size:28px;
+  margin-bottom:8px;
+}
+
+.category strong{
+  display:block;
+  font-size:14px;
+}
+
+.category small{
+  display:block;
+  color:#718097;
+  margin-top:4px;
+  font-size:10px;
+}
+
+/* MATCH PAGE */
+
+.page{
+  display:none;
+}
+
+.page.active{
+  display:block;
+}
+
+.back-btn{
+  background:#151e2b;
+  color:#fff;
+  border:1px solid #29364b;
+  padding:9px 13px;
+  border-radius:9px;
+  margin-bottom:15px;
+  cursor:pointer;
+}
+
+/* SEARCH */
+
+.search{
+  margin-bottom:15px;
+}
+
+.search input{
+  width:100%;
+  background:#111824;
+  color:white;
+  border:1px solid #29364a;
+  outline:none;
+  padding:13px;
+  border-radius:10px;
+}
+
+/* MATCH CARD */
+
+.match-card{
+  background:#111824;
+  border:1px solid #263143;
+  border-radius:14px;
+  padding:15px;
+  margin-bottom:12px;
+}
+
+.match-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.match-title{
+  font-weight:bold;
+  font-size:16px;
+}
+
+.status{
+  background:#123b2a;
+  color:#5cf2a8;
+  padding:5px 8px;
+  border-radius:20px;
+  font-size:9px;
+  white-space:nowrap;
+}
+.status.closed{
+  background:#381719;
+  color:#ff9b9b;
+}
+
+.status.pending{
+  background:#3b3212;
+  color:#ffe27a;
+}
+
+.copy-btn{
+  border:1px solid #29364a;
+  background:#151e2b;
+  color:#00d9ff;
+  border-radius:7px;
+  padding:5px 8px;
+  font-size:10px;
+  cursor:pointer;
+  margin-left:6px;
+}
+
+.copy-btn:active{
+  transform:scale(.96);
+}
+
+.room-value{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:4px;
+  max-width:70%;
+}
+
+.match-time{
+  word-break:break-word;
+}
+
+.match-info{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+  margin-top:13px;
+}
+
+.info{
+  background:#090e15;
+  border-radius:8px;
+  padding:9px;
+}
+
+.info small{
+  color:#718096;
+  font-size:9px;
+  display:block;
+  margin-bottom:4px;
+}
+
+.info strong{
+  font-size:12px;
+}
+
+.join-btn{
+  width:100%;
+  margin-top:13px;
+  padding:12px;
+  border:0;
+  border-radius:9px;
+  background:#00d9ff;
+  color:#001015;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.loading,
+.no-match{
+  text-align:center;
+  padding:35px 10px;
+  color:#78859a;
+}
+
+.error{
+  background:#381719;
+  border:1px solid #723036;
+  padding:15px;
+  border-radius:10px;
+  color:#ff9b9b;
+  font-size:13px;
+}
+
+/* MODAL */
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.82);
+  z-index:100;
+  padding:18px;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-box{
+  width:100%;
+  max-width:500px;
+  max-height:90vh;
+  overflow-y:auto;
+  background:#111824;
+  border:1px solid #29364a;
+  border-radius:16px;
+  padding:18px;
+}
+
+.modal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.close{
+  width:32px;
+  height:32px;
+  border:0;
+  border-radius:50%;
+  background:#222c3c;
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+}
+
+.room-box{
+  background:#090e15;
+  border:1px solid #263143;
+  border-radius:10px;
+  padding:14px;
+  margin-top:10px;
+}
+
+.room-box h3{
+  font-size:15px;
+  margin-bottom:10px;
+}
+
+.room-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px solid #1e2735;
+  font-size:13px;
+}
+
+.room-row:last-child{
+  border-bottom:0;
+}
+
+.room-row span{
+  color:#7c899d;
+}
+
+.room-row strong{
+  color:#00d9ff;
+  text-align:right;
+}
+
+.result-card{background:#111824;border:1px solid #263143;border-radius:14px;padding:15px;margin-bottom:12px}.result-item{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;background:#090e15;border:1px solid #202b3c;border-radius:10px;padding:10px;margin-top:8px}.rank{font-size:18px;font-weight:bold;color:#00d9ff;text-align:center}.result-name{font-weight:bold}.result-sub{color:#7f8da1;font-size:10px;margin-top:3px}.result-prize{text-align:right;color:#62f0a6;font-weight:bold}.players-list{margin-top:10px}.player-item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #1e2735;font-size:12px}.player-item:last-child{border-bottom:0}.player-count{color:#00d9ff;font-weight:bold}.join-state{margin-top:10px;padding:10px;border-radius:9px;background:#0c121b;border:1px solid #263143;color:#7ee8ff;font-size:11px}.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.modal-actions button{padding:11px;border:0;border-radius:9px;cursor:pointer;font-weight:bold}.results-btn{background:#182231;color:#fff;border:1px solid #2a374b!important}.join-now{background:#00d9ff;color:#001015}.disabled-btn{opacity:.55;cursor:not-allowed!important}
+/* FOOTER */
+
+footer{
+  text-align:center;
+  color:#536075;
+  padding:30px 10px;
+  font-size:10px;
+}
+
+@media(max-width:400px){
+  .hero h1{
+    font-size:23px;
+  }
+}
+
+/* ACCOUNT / WALLET */
+button{font:inherit;-webkit-appearance:none;appearance:none}
+.nav-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.nav-btn{border:1px solid #2b394f;background:#151e2b;color:white;padding:8px 11px;border-radius:10px;cursor:pointer;font-size:12px;transition:.18s;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.nav-btn:hover{border-color:#00d9ff;transform:translateY(-1px)}
+.nav-btn.primary{background:#00d9ff;color:#001015;border-color:#00d9ff;font-weight:bold}
+.nav-balance{display:none;color:#7ee8ff;font-size:11px;padding:7px 9px;border:1px solid #294256;border-radius:9px;background:#0f1b29}
+.account-card{background:linear-gradient(145deg,#101824,#0d141f);border:1px solid #29364a;border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.account-title{font-size:23px;margin-bottom:7px}.account-subtitle{color:#8290a4;font-size:12px;line-height:1.55}
+.form-group{margin-top:13px}.form-group label{display:block;color:#aab6c7;font-size:11px;margin-bottom:7px}
+.form-group input{width:100%;padding:12px 13px;border-radius:11px;border:1px solid #2a374b;background:#080d14;color:white;outline:none;transition:.18s}
+.form-group input:focus{border-color:#00d9ff;box-shadow:0 0 0 3px rgba(0,217,255,.08)}
+.form-actions{display:flex;gap:9px;margin-top:15px}.form-actions button{flex:1;border:0;border-radius:11px;padding:12px;cursor:pointer;font-weight:bold;transition:.18s}
+.form-actions button:hover,.btn-primary:hover,.btn-secondary:hover{transform:translateY(-1px)}
+.btn-primary{background:#00d9ff;color:#001015;border:1px solid #00d9ff}.btn-secondary{background:#182231;color:white;border:1px solid #2a374b!important}
+.auth-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.auth-tool-btn{width:100%;border:1px solid #2a374b!important;background:#151e2b;color:#dfe8f5;border-radius:11px;padding:11px 10px;cursor:pointer;font-size:12px;transition:.18s}
+.auth-tool-btn:hover{border-color:#00d9ff!important;background:#182b3a;transform:translateY(-1px)}
+.auth-tool-btn .tool-icon{margin-right:5px}
+.form-message{margin-top:11px;font-size:12px;line-height:1.5;color:#9aa8bb;padding:0 2px}.form-message.error{color:#ff9b9b}.form-message.success{color:#70f2ad}
+.wallet-balance{text-align:center;background:linear-gradient(135deg,#102335,#102d32);border:1px solid #294256;border-radius:18px;padding:28px 16px;margin-bottom:14px;box-shadow:0 12px 30px rgba(0,0,0,.14)}
+.wallet-balance small{color:#8e9db2;display:block;font-size:10px;letter-spacing:.12em}.wallet-balance strong{display:block;font-size:34px;margin-top:8px}
+.wallet-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:16px}.wallet-action{border:1px solid #2a374b;background:#151e2b;color:white;border-radius:11px;padding:12px;cursor:pointer;transition:.18s}.wallet-action:hover{border-color:#00d9ff;transform:translateY(-1px)}
+.transaction{background:#0c121b;border:1px solid #202b3c;border-radius:12px;padding:12px;margin-top:8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.transaction-left strong{display:block;font-size:12px}.transaction-left small{color:#6f7e92;font-size:10px}.transaction-amount{font-weight:bold;white-space:nowrap}.transaction-amount.in{color:#62f0a6}.transaction-amount.out{color:#ff8e8e}
+.profile-avatar{width:76px;height:76px;border-radius:50%;border:1px solid #304057;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#182334,#101a28);font-size:31px;margin-bottom:13px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.profile-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #1e2938}.profile-row:last-child{border-bottom:0}.profile-row span{color:#7d8ba0;font-size:11px}.profile-row strong{font-size:12px;text-align:right;word-break:break-word;max-width:68%}
+.hidden{display:none!important}
+@media(max-width:520px){.nav{align-items:flex-start}.nav-actions{gap:4px}.nav-btn{padding:7px 8px;font-size:10px}.logo{font-size:16px}.auth-tools{grid-template-columns:1fr}.account-card{padding:18px}.wallet-balance strong{font-size:30px}}
+.request-box{background:#0c121b;border:1px solid #202b3c;border-radius:12px;padding:13px;margin-top:10px}
+.request-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #1e2938;font-size:12px}
+.request-row:last-child{border-bottom:0}
+.request-status{font-size:10px;padding:4px 7px;border-radius:999px;background:#3b3212;color:#ffe27a}
+.request-status.approved{background:#123b2a;color:#5cf2a8}.request-status.rejected{background:#381719;color:#ff9b9b}
+.wallet-request-form{display:grid;gap:10px}.wallet-request-form input{width:100%;padding:12px;border-radius:10px;border:1px solid #2a374b;background:#080d14;color:#fff;outline:none}.wallet-request-form input:focus{border-color:#00d9ff}
+.request-note{color:#7f8da1;font-size:10px;line-height:1.5;margin-top:8px}
+
+
+
+.wallet-flow-info{background:#0c121b;border:1px solid #202b3c;border-radius:12px;padding:12px;margin-bottom:10px;font-size:12px;line-height:1.5}.wallet-flow-info strong{display:block;font-size:14px;margin-bottom:5px}.wallet-method-info{background:#0c121b;border:1px solid #263143;border-radius:10px;padding:12px;margin-top:10px;font-size:13px}.wallet-method-info span{color:#8b98ab}.wallet-number{font-size:16px;color:#00d9ff}select{width:100%;padding:12px;border-radius:10px;border:1px solid #2a374b;background:#080d14;color:#fff;outline:none}.match-meta{color:#7f8da1;font-size:10px;margin-top:6px}.match-empty{background:#111824;border:1px solid #263143;border-radius:14px;padding:25px 15px;text-align:center;color:#78859a}.badge-demo:empty{display:none}
+.my-match-card{background:#0c121b;border:1px solid #263143;border-radius:14px;padding:14px;margin-top:10px}.my-match-card .match-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.my-match-card .match-title{font-weight:700}.my-match-card .joined-badge{font-size:10px;color:#62f0a6;background:#123b2a;padding:5px 8px;border-radius:999px;white-space:nowrap}.my-match-card .match-info{margin-top:10px}.my-match-card .room-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1e2938;font-size:12px}.my-match-card .room-row:last-child{border-bottom:0}.my-match-card .view-btn{margin-top:10px;width:100%;border:1px solid #2a374b;background:#151e2b;color:#fff;border-radius:10px;padding:10px;cursor:pointer}
+
+/* Free Fire category PNG backgrounds */
+.category{position:relative;overflow:hidden;min-height:150px;isolation:isolate;background-size:cover;background-position:center}
+.category::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(135deg,rgba(5,10,18,.92),rgba(8,12,20,.35))}
+.category::after{content:"";position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;opacity:.58;filter:contrast(1.12) saturate(1.15)}
+.category:nth-child(1)::after{background-image:url("images/ff-br-solo.jpg")}
+.category:nth-child(2)::after{background-image:url("images/ff-br-squad.webp")}
+.category:nth-child(3)::after{background-image:url("images/ff-cs.jpg")}
+.category:nth-child(4)::after{background-image:url("images/ff-lone-wolf.jpg")}
+.category .icon,.category strong,.category small{position:relative;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+
+</style>
+
+
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+
+    <div class="logo">🔥 Broken Heart</div>
+
+    <div class="nav-actions">
+
+      <span id="navBalance" class="nav-balance">💰 ৳0.00</span>
+
+      <button class="nav-btn" type="button" onclick="showHome()">🏠</button>
+
+      <button class="nav-btn" type="button" onclick="showResultsPage()">🏆</button>
+
+      <button id="navWalletBtn" class="nav-btn hidden" type="button" onclick="showWalletPage()">💰</button>
+
+      <button id="navMyMatchesBtn" class="nav-btn hidden" type="button" onclick="showMyMatches()">🎮</button>
+
+      <button id="navProfileBtn" class="nav-btn hidden" type="button"
+              onclick="showProfilePage()">👤</button>
+
+      <button id="navAuthBtn" class="nav-btn primary" type="button"
+              onclick="showAuthPage()">🔐 Login</button>
+
+    </div>
+
+  </div>
+</header>
+
+
+<!-- ================= HOME PAGE ================= -->
+
+<div id="homePage" class="page active">
+
+<div class="container">
+
+  <div class="hero">
+
+    <h1>🏆 Tournament Arena</h1>
+
+    <p>
+      Join exciting Free Fire tournaments,
+      compete with players and win prizes.
+    </p>
+
+    <button class="hero-btn" onclick="showAllMatches()">
+      🎮 View All Matches
+    </button>
+
+    <button id="myMatchesHeroBtn" class="hero-btn hidden" onclick="showMyMatches()" style="margin-top:9px;background:#151e2b;color:#fff;border:1px solid #2a374b;">
+      🎮 My Matches
+    </button>
+
+  </div>
+
+
+  <div class="stats">
+
+    <div class="stat">
+      <strong id="totalMatches">0</strong>
+      <span>Total Matches</span>
+    </div>
+
+    <div class="stat">
+      <strong id="upcomingMatches">0</strong>
+      <span>Upcoming</span>
+    </div>
+
+    <div class="stat">
+      <strong>24/7</strong>
+      <span>Support</span>
+    </div>
+
+  </div>
+
+
+  <div class="section-title">
+    🎮 Choose Game Mode
+  </div>
+
+
+  <div class="categories">
+
+    <div class="category"
+         onclick="openCategory('BR SOLO')">
+
+      <div class="icon">👤</div>
+
+      <strong>BR Solo</strong>
+
+      <small>Solo Battle Royale</small>
+
+    </div>
+
+
+    <div class="category"
+         onclick="openCategory('BR SQUAD')">
+
+      <div class="icon">👥</div>
+
+      <strong>BR Squad</strong>
+
+      <small>Squad Battle Royale</small>
+
+    </div>
+
+
+    <div class="category"
+         onclick="openCategory('CS MATCH')">
+
+      <div class="icon">⚔️</div>
+
+      <strong>CS Match</strong>
+
+      <small>Clash Squad</small>
+
+    </div>
+
+
+    <div class="category"
+         onclick="openCategory('LONE WOLF')">
+
+      <div class="icon">🐺</div>
+
+      <strong>Lone Wolf</strong>
+
+      <small>1 vs 1 Battle</small>
+
+    </div>
+
+  </div>
+
+
+  <div class="section-title">
+    🔥 Latest Matches
+  </div>
+
+  <div id="homeMatches">
+
+    <div class="loading">
+      Loading matches...
+    </div>
+
+  </div>
+
+</div>
+
+</div>
+
+
+<!-- ================= MATCH PAGE ================= -->
+
+<div id="matchPage" class="page">
+
+<div class="container">
+
+  <button class="back-btn" onclick="showHome()">
+    ← Back to Home
+  </button>
+
+
+  <h2 id="matchPageTitle">
+    🎮 Match List
+  </h2>
+
+  <br>
+
+
+  <div class="search">
+
+    <input
+      id="searchInput"
+      type="text"
+      placeholder="🔎 Search match..."
+      oninput="searchMatches()">
+
+  </div>
+
+
+  <div id="matches">
+
+    <div class="loading">
+      Loading matches...
+    </div>
+
+  </div>
+
+</div>
+
+</div>
+
+
+
+<!-- ================= RESULTS PAGE ================= -->
+<div id="resultsPage" class="page">
+ <div class="container">
+  <button class="back-btn" onclick="showHome()">← Back to Home</button>
+  <h2>🏆 Match Results</h2><br>
+  <div id="resultsList"><div class="loading">Loading results...</div></div>
+ </div>
+</div>
+
+<!-- ================= AUTH PAGE ================= -->
+<div id="authPage" class="page">
+  <div class="container">
+    <div class="account-card">
+      <div class="account-title">🔐 Account</div>
+      <div class="account-subtitle">Login to join tournaments, manage your wallet and view your profile.</div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input id="authPassword" type="password" autocomplete="current-password" placeholder="••••••••" style="flex:1;">
+          <button id="togglePasswordBtn" class="btn-secondary" type="button"
+                  style="padding:11px 13px;min-width:54px;" onclick="togglePasswordVisibility()">👁️</button>
+        </div>
+      </div>
+
+      <div id="registerUsernameGroup" class="form-group hidden">
+        <label>Username</label>
+        <input id="authUsername" type="text" autocomplete="username" placeholder="Your tournament name">
+      </div>
+
+      <div class="form-actions">
+        <button id="loginModeBtn" class="btn-primary" type="button" onclick="setAuthMode('login')">Login</button>
+        <button id="registerModeBtn" class="btn-secondary" type="button" onclick="setAuthMode('register')">Register</button>
+      </div>
+
+      <button id="authSubmitBtn" class="btn-primary"
+              style="width:100%;margin-top:9px;border:0;border-radius:9px;padding:11px;cursor:pointer;"
+              type="button" onclick="submitAuth()">Login</button>
+
+      <div class="auth-tools">
+        <button class="auth-tool-btn" type="button" onclick="sendPasswordReset()"><span class="tool-icon">🔑</span>Forgot Password</button>
+      </div>
+
+      <div id="authMessage" class="form-message"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= WALLET PAGE ================= -->
+<div id="walletPage" class="page">
+  <div class="container">
+    <div class="wallet-balance">
+      <small>AVAILABLE BALANCE</small>
+      <strong id="walletBalance">৳0.00</strong>
+      <div class="wallet-actions">
+        <button class="wallet-action" type="button" onclick="showDepositInfo()">➕ Deposit</button>
+        <button class="wallet-action" type="button" onclick="showWithdrawInfo()">➖ Withdraw</button>
+      </div>
+    </div>
+
+    <div class="account-card">
+      <div class="account-title">📜 Transactions</div>
+      <div id="transactionList"><div class="loading">Loading transactions...</div></div>
+    </div>
+
+    <div class="account-card">
+      <div class="account-title">🧾 Deposit / Withdraw Requests</div>
+      <div id="requestList"><div class="loading">Loading requests...</div></div>
+      <div class="request-note">Request submit করলে balance সঙ্গে সঙ্গে বদলাবে না। Verified payment/admin approval-এর পরেই wallet balance পরিবর্তন হবে।</div>
+    </div>
+  </div>
+</div>
+
+  <!-- ================= MY MATCHES PAGE ================= -->
+<div id="myMatchesPage" class="page">
+  <div class="container">
+    <button class="back-btn" onclick="showHome()">← Back to Home</button>
+    <h2>🎮 My Matches</h2>
+    <p style="color:#718097;font-size:12px;margin-top:-6px;margin-bottom:15px;">Matches you have already joined</p>
+    <div id="myMatches"><div class="loading">Loading your joined matches...</div></div>
+  </div>
+</div>
+
+<!-- ================= PROFILE PAGE ================= -->
+<div id="profilePage" class="page">
+  <div class="container">
+    <div class="account-card">
+      <div class="profile-avatar" id="profileAvatar">👤</div>
+      <div class="account-title">👤 Profile</div>
+
+      <div class="profile-row"><span>Username</span><strong id="profileUsername">-</strong></div>
+      <div class="profile-row"><span>Email</span><strong id="profileEmail">-</strong></div>
+      <div class="profile-row"><span>Phone</span><strong id="profilePhone">-</strong></div>
+      <div class="profile-row"><span>User ID</span><strong id="profileId">-</strong></div>
+
+      <div class="form-group">
+        <label>Username</label>
+        <input id="editUsername" type="text" placeholder="Username">
+      </div>
+
+      <div class="form-group">
+        <label>Phone</label>
+        <input id="editPhone" type="tel" placeholder="Phone number">
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-primary" type="button" onclick="saveProfile()">Save Profile</button>
+        <button class="btn-secondary" type="button" onclick="logout()">Logout</button>
+      </div>
+
+      <div id="profileMessage" class="form-message"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+© 2026 Broken Heart Tournament
+</footer>
+
+
+<!-- ================= MODAL ================= -->
+
+<div id="matchModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+
+<div class="modal-box">
+
+  <div class="modal-header">
+
+    <h2 id="modalTitle">
+      Match Details
+    </h2>
+
+    <button class="close"
+            type="button"
+            aria-label="Close match details"
+            onclick="closeModal()">
+      ×
+    </button>
+
+  </div>
+
+  <div id="modalContent"></div>
+
+</div>
+
+</div>
+
+
+<div id="walletRequestModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-header"><h2 id="walletRequestTitle">Wallet Request</h2><button class="close" type="button" onclick="closeWalletRequestModal()">×</button></div>
+    <div class="wallet-request-form">
+      <div id="depositInstruction" class="wallet-flow-info hidden"><strong>💰 Deposit</strong><p>Admin payment number-এ Send Money করে Transaction ID দাও। Admin approve করলে তবেই wallet balance-এ টাকা যোগ হবে.</p><div class="wallet-method-info"><span>Admin payment number</span><br><strong id="adminPaymentNumber" class="wallet-number">Not set</strong></div></div>
+      <div id="withdrawInstruction" class="wallet-flow-info hidden"><strong>💸 Withdraw</strong><p>নিজের bKash / Nagad / Rocket method ও account number দাও। Admin approve করার পর request process হবে.</p></div>
+      <input id="walletRequestAmount" type="number" min="1" step="0.01" inputmode="decimal" placeholder="Amount (৳)">
+      <select id="walletMethod" onchange="updateAdminPaymentNumber()">
+        <option value="bKash">bKash</option>
+        <option value="Nagad">Nagad</option>
+        <option value="Rocket">Rocket</option>
+      </select>
+      <label id="walletAccountLabel" style="font-size:11px;color:#aab6c7">Account number</label>
+      <input id="walletAccount" type="text" inputmode="numeric" placeholder="01XXXXXXXXX">
+      <label id="walletTransactionIdLabel" style="font-size:11px;color:#aab6c7">Transaction ID</label>
+      <input id="walletTransactionId" type="text" placeholder="Transaction ID">
+      <button class="btn-primary" type="button" onclick="submitWalletRequest()">Submit Request</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ADMIN PAGE ================= -->
+<div id="adminPage" class="page">
+  <div class="container">
+    <div class="account-card">
+      <div class="account-title">🛠️ Admin Wallet Requests</div>
+      <div class="account-subtitle">Pending deposit/withdraw requests approve বা reject করো।</div>
+      <div id="adminRequestList"><div class="loading">Loading requests...</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ==========================================================
+   SUPABASE CONFIG
+   শুধু এই 2টা value তোমার Supabase Project Settings > API থেকে বসাবে.
+   ANON/PUBLISHABLE KEY ব্যবহার করবে; service_role key কখনো HTML-এ দেবে না.
+   ========================================================== */
+const SUPABASE_URL = "https://cmhckmhgduyejpijoozn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_sLl5e76jRkTuoqfGUkUs0g_43IHzoRR";
+
+/* Deposit-এর জন্য admin-এর payment number এখানে বসাতে পারো. */
+const ADMIN_PAYMENT_NUMBERS = { bKash: "01985592766", Nagad: "01985592766", Rocket: "01750356494" };
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let currentUser = null;
+let currentProfile = null;
+let authMode = "login";
+let currentRequestType = "deposit";
+let allMatches = [];
+let allPlayerCounts = {};
+
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;","\"":"&quot;"}[c]));
+const money = value => `৳${Number(value || 0).toFixed(2)}`;
+const dateText = value => value ? new Date(value).toLocaleString() : "-";
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  const page = $(id);
+  if(page) page.classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function showHome(){ showPage("homePage"); loadMatches(); }
+function showAllMatches(){ showPage("matchPage"); renderMatches(allMatches); }
+function showResultsPage(matchId=null){ showPage("resultsPage"); loadResults(matchId); }
+function showAuthPage(){ showPage("authPage"); }
+function showMyMatches(){
+  if(!currentUser){ showAuthPage(); return; }
+  showPage("myMatchesPage");
+  loadMyMatches();
+}
+
+async function loadMyMatches(){
+  const box=$("myMatches");
+  if(!box) return;
+  if(!currentUser){ showAuthPage(); return; }
+  box.innerHTML='<div class="loading">Loading your joined matches...</div>';
+  const {data:joined,error}=await sb.from("match_players")
+    .select("match_id,user_id,player_name,uid")
+    .eq("user_id",currentUser.id)
+    ;
+  if(error){ box.innerHTML='<div class="error">My Matches load হয়নি: '+esc(error.message)+'</div>'; return; }
+  const ids=[...new Set((joined||[]).map(x=>x.match_id).filter(Boolean))];
+  if(!ids.length){ box.innerHTML='<div class="match-empty">🎮 এখনো কোনো Match Join করো নি।<br><small>একটা match join করলে সেটা এখানে automatically দেখা যাবে।</small></div>'; return; }
+  const {data:matches,error:matchError}=await sb.from("matches").select("*").in("id",ids);
+  if(matchError){ box.innerHTML='<div class="error">Matches load হয়নি: '+esc(matchError.message)+'</div>'; return; }
+  const order=new Map(ids.map((id,i)=>[String(id),i]));
+  (matches||[]).sort((a,b)=>(order.get(String(a.id))??999)-(order.get(String(b.id))??999));
+  box.innerHTML=(matches||[]).map(m=>{
+    const j=(joined||[]).find(x=>String(x.match_id)===String(m.id));
+    const published=m.room_published===true || String(m.room_published).toLowerCase()==="true";
+    const room=published && m.room_id ? esc(m.room_id) : "🔒 Hidden";
+    const pass=published && m.room_password ? esc(m.room_password) : "🔒 Hidden";
+    return `<div class="my-match-card"><div class="match-top"><div class="match-title">${esc(m.title||m.name||m.match_name||"Tournament Match")}</div><span class="joined-badge">🟢 YOU JOINED</span></div><div class="match-meta">${esc(m.category||m.game_mode||m.mode||"Match")} • ${esc(dateText(m.match_time||m.start_time||m.scheduled_at||m.date))}</div><div class="match-info"><div class="info"><small>Entry Fee</small><strong>${money(m.entry_fee??m.entry??m.fee??0)}</strong></div><div class="info"><small>Prize</small><strong>${money(m.prize??m.prize_pool??m.winning_prize??0)}</strong></div><div class="info"><small>Your Player</small><strong>${esc(j?.player_name||currentProfile?.username||"Player")}</strong></div></div><div class="room-row"><span>🆔 Room ID</span><strong>${room}</strong></div><div class="room-row"><span>🔐 Password</span><strong>${pass}</strong></div><button class="view-btn" type="button" onclick='openMatch(${JSON.stringify(m)})'>👁️ View Match</button></div>`;
+  }).join("") || '<div class="match-empty">No joined matches found.</div>';
+}
+
+async function showWalletPage(){
+  try{
+    if(!currentUser){ showAuthPage(); return; }
+    showPage("walletPage");
+    const bal=$("walletBalance");
+    if(bal) bal.textContent=money(currentProfile?.wallet_balance || 0);
+    await loadWallet();
+  }catch(e){
+    console.error("Wallet page error:",e);
+    showPage("walletPage");
+    const box=$("walletRequests");
+    if(box) box.innerHTML='<div class="error">Wallet load হয়নি: '+esc(e.message)+'</div>';
+  }
+}
+function showProfilePage(){
+  if(!currentUser){ showAuthPage(); return; }
+  showPage("profilePage");
+  loadProfile();
+}
+function showAdminPage(){
+  if(!currentProfile || currentProfile.role !== "admin") return;
+  showPage("adminPage");
+  loadAdminRequests();
+}
+
+function setAuthMode(mode){
+  authMode = mode;
+  $("registerUsernameGroup").classList.toggle("hidden", mode !== "register");
+  $("authSubmitBtn").textContent = mode === "register" ? "Register" : "Login";
+  $("loginModeBtn").className = mode === "login" ? "btn-primary" : "btn-secondary";
+  $("registerModeBtn").className = mode === "register" ? "btn-primary" : "btn-secondary";
+  $("authMessage").textContent = "";
+}
+
+function togglePasswordVisibility(){
+  const input = $("authPassword");
+  input.type = input.type === "password" ? "text" : "password";
+}
+
+function setMessage(id, text, type=""){
+  const el = $(id);
+  if(!el) return;
+  el.className = `form-message ${type}`.trim();
+  el.textContent = text;
+}
+
+async function submitAuth(){
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+  const username = $("authUsername").value.trim();
+  if(!email || !password){ setMessage("authMessage","Email এবং password দাও.","error"); return; }
+  if(authMode === "register" && !username){ setMessage("authMessage","Username দাও.","error"); return; }
+
+  setMessage("authMessage", authMode === "register" ? "Register হচ্ছে..." : "Login হচ্ছে...");
+  let result;
+  if(authMode === "register"){
+    result = await sb.auth.signUp({email,password,options:{data:{username}}});
+  }else{
+    result = await sb.auth.signInWithPassword({email,password});
+  }
+
+  if(result.error){ setMessage("authMessage",result.error.message,"error"); return; }
+
+  if(authMode === "register"){
+    const user = result.data.user;
+    if(user){
+      const {error: profileError} = await sb.from("profiles").upsert({id:user.id,username,phone:"",balance:0,wallet_balance:0,role:"user"},{onConflict:"id"});
+      if(profileError && !String(profileError.message).toLowerCase().includes("duplicate")){
+        console.warn("Profile create error:",profileError);
+      }
+    }
+    setMessage("authMessage","Register সফল। Email confirmation চাইলে email confirm করে Login করো.","success");
+    if(!result.data.session) return;
+  }
+  await refreshSession();
+}
+
+async function sendPasswordReset(){
+  const email = $("authEmail").value.trim();
+  if(!email){ setMessage("authMessage","আগে email দাও.","error"); return; }
+  const {error} = await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin + window.location.pathname});
+  setMessage("authMessage",error ? error.message : "Password reset email পাঠানো হয়েছে.",error ? "error" : "success");
+}
+
+async function logout(){
+  await sb.auth.signOut();
+  currentUser = null; currentProfile = null;
+  updateNav(); showHome();
+}
+
+async function refreshSession(){
+  const {data} = await sb.auth.getSession();
+  currentUser = data.session?.user || null;
+  if(currentUser) await loadProfile();
+  else { currentProfile = null; updateNav(); }
+}
+
+async function loadProfile(){
+  if(!currentUser) return null;
+  let {data,error} = await sb.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
+  if(error){ setMessage("profileMessage",error.message,"error"); updateNav(); return null; }
+  if(!data){
+    const username = currentUser.user_metadata?.username || (currentUser.email || "user").split("@")[0];
+    const created = await sb.from("profiles").insert({id:currentUser.id,username,phone:"",balance:0,wallet_balance:0,role:"user"}).select().single();
+    data = created.data;
+    if(created.error) console.warn("Profile create:",created.error);
+  }
+  currentProfile = data || {id:currentUser.id,balance:0,wallet_balance:0,role:"user"};
+  if(currentProfile && currentProfile.wallet_balance == null) currentProfile.wallet_balance = Number(currentProfile.balance || 0);
+  updateNav();
+  $("profileUsername").textContent = currentProfile.username || "-";
+  $("profileEmail").textContent = currentUser.email || "-";
+  $("profilePhone").textContent = currentProfile.phone || "-";
+  $("profileId").textContent = currentUser.id || "-";
+  $("editUsername").value = currentProfile.username || "";
+  $("editPhone").value = currentProfile.phone || "";
+  $("profileAvatar").textContent = (currentProfile.username || "U").slice(0,1).toUpperCase();
+  return currentProfile;
+}
+
+function updateNav(){
+  const logged = !!currentUser;
+  $("navWalletBtn").classList.toggle("hidden",!logged);
+  $("navProfileBtn").classList.toggle("hidden",!logged);
+  const myMatchesBtn = $("navMyMatchesBtn");
+  if(myMatchesBtn) myMatchesBtn.classList.toggle("hidden",!logged);
+  const myMatchesHeroBtn = $("myMatchesHeroBtn");
+  if(myMatchesHeroBtn) myMatchesHeroBtn.classList.toggle("hidden",!logged);
+  $("navAuthBtn").textContent = logged ? "🚪 Logout" : "🔐 Login";
+  $("navAuthBtn").onclick = logged ? logout : showAuthPage;
+  $("navBalance").style.display = logged ? "inline-block" : "none";
+  $("navBalance").textContent = logged ? `💰 ${money(currentProfile?.wallet_balance)}` : "";
+  let adminBtn = $("navAdminBtn");
+  if(!adminBtn){
+    adminBtn = document.createElement("button");
+    adminBtn.id="navAdminBtn"; adminBtn.className="nav-btn hidden"; adminBtn.type="button"; adminBtn.textContent="🛠️";
+    adminBtn.onclick=showAdminPage; $("navAuthBtn").before(adminBtn);
+  }
+  adminBtn.classList.toggle("hidden",!(currentProfile?.role === "admin"));
+}
+
+async function saveProfile(){
+  if(!currentUser) return;
+  const username = $("editUsername").value.trim();
+  const phone = $("editPhone").value.trim();
+  if(!username){ setMessage("profileMessage","Username খালি রাখা যাবে না.","error"); return; }
+  const {data,error} = await sb.from("profiles").update({username,phone}).eq("id",currentUser.id).select().single();
+  if(error){ setMessage("profileMessage",error.message,"error"); return; }
+  currentProfile = data; updateNav();
+  setMessage("profileMessage","Profile saved.","success");
+}
+
+function getAdminPaymentNumber(method) {
+  const m = String(method || "").toLowerCase();
+  if (m === "rocket") return ADMIN_PAYMENT_NUMBERS.Rocket;
+  if (m === "nagad") return ADMIN_PAYMENT_NUMBERS.Nagad;
+  return ADMIN_PAYMENT_NUMBERS.bKash;
+}
+
+function updateAdminPaymentNumber(){
+  const info = $("adminPaymentNumber");
+  if(info) info.textContent = getAdminPaymentNumber($("walletMethod").value);
+}
+
+function openWalletRequest(type){
+  currentRequestType = type;
+  const isDeposit = type === "deposit";
+  const accountInput = $("walletAccount");
+  const accountLabel = $("walletAccountLabel");
+  if(accountInput) accountInput.style.display = isDeposit ? "none" : "";
+  if(accountLabel) accountLabel.style.display = isDeposit ? "none" : "";
+
+  currentRequestType = type;
+  $("walletRequestTitle").textContent = type === "deposit" ? "💰 Deposit Request" : "💸 Withdraw Request";
+  $("depositInstruction").classList.toggle("hidden",type !== "deposit");
+  $("withdrawInstruction").classList.toggle("hidden",type !== "withdraw");
+  $("walletRequestAmount").value = "";
+  $("walletRequestAmount").placeholder = type === "deposit" ? "Minimum Deposit ৳50" : "Minimum Withdraw ৳60";
+  $("walletMethod").value = type === "deposit" ? "bKash" : "bKash";
+  $("walletAccount").value = "";
+  $("walletTransactionId").value = "";
+  $("walletAccountLabel").textContent = type === "deposit" ? "Sender number" : "Your receiving account number";
+  $("walletAccountLabel").classList.toggle("hidden", type === "deposit");
+  $("walletAccount").classList.toggle("hidden", type === "deposit");
+  $("walletTransactionIdLabel").textContent = type === "deposit" ? "Transaction ID" : "Note / Reference (optional)";
+  $("walletTransactionId").placeholder = type === "deposit" ? "e.g. 8A1B2C3D" : "Optional";
+  if(type === "deposit"){
+    const info = $("adminPaymentNumber");
+    info.textContent = getAdminPaymentNumber($("walletMethod").value) || "Admin payment number এখনো set করা হয়নি";
+  }
+  $("walletRequestModal").style.display="flex";
+}
+function showDepositInfo(){ if(!currentUser){showAuthPage();return;} openWalletRequest("deposit"); }
+function showWithdrawInfo(){ if(!currentUser){showAuthPage();return;} openWalletRequest("withdraw"); }
+function closeWalletRequestModal(){ $("walletRequestModal").style.display="none"; }
+
+async function submitWalletRequest(){
+  if(!currentUser){showAuthPage();return;}
+  const amount = Number($("walletRequestAmount").value);
+  const method = $("walletMethod").value;
+  const accountNumber = currentRequestType === "withdraw" ? $("walletAccount").value.trim() : "";
+  const transactionId = $("walletTransactionId").value.trim();
+  if(!Number.isFinite(amount) || amount <= 0){ alert("সঠিক amount দাও."); return; }
+  if(currentRequestType === "deposit" && amount < 50){ alert("❌ Minimum Deposit হলো ৳50"); return; }
+  if(currentRequestType === "withdraw" && amount < 60){ alert("❌ Minimum Withdraw হলো ৳60"); return; }
+  if(currentRequestType === "deposit" && !transactionId){ alert("Deposit-এর Transaction ID দাও."); return; }
+  if(currentRequestType === "withdraw" && !accountNumber){ alert("Withdraw account number দাও."); return; }
+  if(currentRequestType === "withdraw" && Number(currentProfile?.wallet_balance || 0) < amount){ alert("Wallet balance যথেষ্ট নেই."); return; }
+
+  const payload = {
+    user_id: currentUser.id,
+    type: currentRequestType,
+    amount,
+    method,
+    reference: transactionId || null,
+    status: "pending"
+  };
+
+  if(currentRequestType === "withdraw"){
+    payload.account_number = accountNumber;
+  }
+  const {error} = await sb.from("wallet_requests").insert(payload);
+  if(error){ alert("Request submit হয়নি: " + error.message); return; }
+  closeWalletRequestModal();
+  alert("Request submitted. Admin approval-এর পর balance update হবে.");
+  await loadWallet();
+}
+
+async function loadWallet(){
+  if(!currentUser) return;
+  await loadProfile();
+  $("walletBalance").textContent = money(currentProfile?.wallet_balance);
+  await loadTransactions();
+  await loadRequests();
+}
+
+async function loadTransactions(){
+  const box=$("transactionList");
+  const {data,error}=await sb.from("transactions").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
+  if(error){box.innerHTML=`<div class="error">${esc(error.message)}</div>`;return;}
+  if(!data?.length){box.innerHTML=`<div class="match-empty">No transactions yet.</div>`;return;}
+  box.innerHTML=data.map(t=>{
+    const type=String(t.type||t.transaction_type||"").toLowerCase();
+    const incoming=["deposit","credit","bonus","win","refund"].includes(type) || Number(t.amount)>0 && !["withdraw","debit","entry"].includes(type);
+    const amount=Math.abs(Number(t.amount||0));
+    return `<div class="transaction"><div class="transaction-left"><strong>${esc(t.description||t.type||"Transaction")}</strong><small>${esc(dateText(t.created_at))}</small></div><div class="transaction-amount ${incoming?"in":"out"}">${incoming?"+":"-"}${money(amount)}</div></div>`;
+  }).join("");
+}
+
+async function loadRequests(){
+  const box=$("requestList");
+  const {data,error}=await sb.from("wallet_requests").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
+  if(error){box.innerHTML=`<div class="error">${esc(error.message)}</div>`;return;}
+  if(!data?.length){box.innerHTML=`<div class="match-empty">No wallet requests yet.</div>`;return;}
+  box.innerHTML=data.map(r=>`<div class="request-box"><div class="request-row"><span>${esc(String(r.type||"").toUpperCase())}</span><strong>${money(r.amount)}</strong></div><div class="request-row"><span>Method</span><span>${esc(r.method||"-")}</span></div><div class="request-row"><span>Status</span><span class="request-status ${esc(r.status||"")}">${esc(r.status||"pending")}</span></div><div class="request-row"><span>Date</span><span>${esc(dateText(r.created_at))}</span></div>${r.reference?`<div class="request-row"><span>TXID</span><span>${esc(r.reference)}</span></div>`:""}</div>`).join("");
+}
+
+async function loadAdminRequests(){
+  if(currentProfile?.role !== "admin") return;
+  const box=$("adminRequestList");
+  const {data,error}=await sb.from("wallet_requests").select("*").order("created_at",{ascending:false}).limit(100);
+  if(error){box.innerHTML=`<div class="error">${esc(error.message)}</div>`;return;}
+  if(!data?.length){box.innerHTML=`<div class="match-empty">No requests.</div>`;return;}
+  box.innerHTML=data.map(r=>`<div class="request-box"><div class="request-row"><span>${esc(String(r.type||"").toUpperCase())}</span><strong>${money(r.amount)}</strong></div><div class="request-row"><span>User</span><span>${esc(r.user_id)}</span></div><div class="request-row"><span>Method</span><span>${esc(r.method||"-")}</span></div><div class="request-row"><span>Account</span><span>${esc(r.account_number||"-")}</span></div><div class="request-row"><span>TXID</span><span>${esc(r.reference||"-")}</span></div><div class="request-row"><span>Status</span><span class="request-status ${esc(r.status||"")}">${esc(r.status||"pending")}</span></div><div class="request-row"><span>Date</span><span>${esc(dateText(r.created_at))}</span></div>${String(r.status)==="pending"?`<div class="form-actions"><button class="btn-primary" onclick="reviewRequest('${esc(r.id)}','approve')">✅ Approve</button><button class="btn-secondary" onclick="reviewRequest('${esc(r.id)}','reject')">❌ Reject</button></div>`:""}</div>`).join("");
+}
+
+async function reviewRequest(id, action){
+  if(currentProfile?.role !== "admin"){ alert("Admin only."); return; }
+  if(!confirm(action === "approve" ? "Request approve করবে?" : "Request reject করবে?")) return;
+
+  if(action === "approve"){
+    const {data,error}=await sb.rpc("approve_wallet_request", {request_id:id});
+    if(error){ alert("Approve failed: " + error.message); return; }
+    alert("Approved successfully!\nNew Balance: " + Number(data?.new_balance || 0));
+  } else {
+    const {error}=await sb.from("wallet_requests").update({
+      status:"rejected", reviewed_by:currentUser.id, reviewed_at:new Date().toISOString()
+    }).eq("id",id).eq("status","pending");
+    if(error){ alert("Reject failed: " + error.message); return; }
+    alert("Request rejected.");
+  }
+  await loadAdminRequests();
+  await loadWallet();
+}
+
+function renderMatchCard(m){
+  const title=m.title || m.name || m.match_name || "Tournament Match";
+  const category=m.category || m.game_mode || m.mode || "Match";
+  const status=m.status || "upcoming";
+  const time=m.match_time || m.start_time || m.scheduled_at || m.date || m.created_at;
+  const entry=m.entry_fee ?? m.entry ?? m.fee ?? 0;
+  const prize=m.prize ?? m.prize_pool ?? m.winning_prize ?? 0;
+  const count=allPlayerCounts[m.id]||0;
+  const max=m.max_players ? ` / ${m.max_players}` : "";
+  const canResult=["closed","finished","completed"].includes(String(status).toLowerCase());
+  return `<div class="match-card"><div class="match-top"><div class="match-title">${esc(title)}</div><span class="status ${String(status).toLowerCase()==="closed"?"closed":String(status).toLowerCase()==="pending"?"pending":""}">${esc(status)}</span></div><div class="match-meta">${esc(category)} • ${esc(dateText(time))}</div><div class="match-info"><div class="info"><small>Entry Fee</small><strong>${money(entry)}</strong></div><div class="info"><small>Prize</small><strong>${money(prize)}</strong></div><div class="info"><small>Players</small><strong>${count}${max}</strong></div><div class="info"><small>Room</small><strong>${m.room_published?"Published":"Hidden"}</strong></div></div><button class="join-btn" onclick='openMatch(${JSON.stringify(m)})'>🎮 Join / View Match</button>${canResult?`<button class="join-btn results-btn" onclick='showMatchResults("${m.id}")'>🏆 Match Results</button>`:""}</div>`;
+}
+function renderMatches(list){
+  const box=$("matches");
+  if(!list?.length){box.innerHTML=`<div class="match-empty">No matches found.</div>`;return;}
+  box.innerHTML=list.map(renderMatchCard).join("");
+}
+function searchMatches(){
+  const q=$("searchInput").value.trim().toLowerCase();
+  renderMatches(allMatches.filter(m=>JSON.stringify(m).toLowerCase().includes(q)));
+}
+function openCategory(category){
+  showPage("matchPage");
+  $("matchPageTitle").textContent = `🎮 ${category}`;
+  $("searchInput").value="";
+  renderMatches(allMatches.filter(m=>String(m.category||m.game_mode||m.mode||"").toUpperCase()===category));
+}
+async function openMatch(m){
+  $("modalTitle").textContent=m.title||m.name||m.match_name||"Match Details";
+  const entry=m.entry_fee??m.entry??m.fee??0;
+  const players=await getMatchPlayers(m.id);
+  const joined=currentUser ? players.some(p=>p.user_id===currentUser.id) : false;
+  const full=!!(m.max_players && players.length>=Number(m.max_players));
+  const capacity=m.max_players ? " / "+m.max_players : "";
+  const roomPublished = m.room_published === true;
+  const roomIdRow = roomPublished && m.room_id ? '<div class="room-row"><span>Room ID</span><strong>'+esc(m.room_id)+'</strong></div>' : '<div class="room-row"><span>Room ID</span><strong>🔒 Hidden</strong></div>';
+  const passRow = roomPublished && m.room_password ? '<div class="room-row"><span>Password</span><strong>'+esc(m.room_password)+'</strong></div>' : '<div class="room-row"><span>Password</span><strong>🔒 Hidden</strong></div>';
+  const playerHtml=players.length ? players.map((p,i)=>'<div class="player-item"><span>'+(i+1)+'. '+esc(p.player_name||'Player')+' <small style="color:#7f8da1">UID: '+esc(p.uid||'-')+'</small></span><span>'+esc(dateText(p.joined_at))+'</span></div>').join('') : '<div class="match-empty">No players joined yet.</div>';
+  const stateText=joined?'✅ You have already joined this match.':full?'❌ Match is full.':'💡 Join করলে entry fee wallet থেকে কেটে player list-এ নাম যোগ হবে.';
+  const joinLabel=joined?'✅ Joined':full?'🚫 Full':'🎮 Join Match';
+  const disabledClass=(joined||full)?'disabled-btn':'';
+  const disabledAttr=(joined||full)?'disabled':'';
+  $("modalContent").innerHTML='<div class="room-box"><h3>🎮 Match Information</h3><div class="room-row"><span>Category</span><strong>'+esc(m.category||m.game_mode||m.mode||'-')+'</strong></div><div class="room-row"><span>Status</span><strong>'+esc(m.status||'-')+'</strong></div><div class="room-row"><span>Time</span><strong>'+esc(dateText(m.match_time||m.start_time||m.scheduled_at||m.date))+'</strong></div><div class="room-row"><span>Entry</span><strong>'+money(entry)+'</strong></div><div class="room-row"><span>Prize</span><strong>'+money(m.prize??m.prize_pool??m.winning_prize??0)+'</strong></div><div class="room-row"><span>Players Joined</span><strong>'+players.length+capacity+'</strong></div>'+roomIdRow+passRow+'</div><div class="room-box"><h3>👥 Joined Players <span class="player-count">('+players.length+')</span></h3><div class="players-list">'+playerHtml+'</div></div><div class="join-state">'+stateText+'</div>'+
+(!joined&&!full?'<div class="room-box" style="margin-top:12px"><h3>🎮 Your Free Fire UID</h3><input id="joinGameUid" type="text" inputmode="numeric" placeholder="নিজের Free Fire Gaming UID লিখুন" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px"></div>':'')+
+'<div class="modal-actions"><button class="join-now '+disabledClass+'" '+disabledAttr+' onclick="joinMatch(\''+m.id+'\')">'+joinLabel+'</button><button class="results-btn" onclick="showMatchResults(\''+m.id+'\')">🏆 Results</button></div>';
+  $("matchModal").style.display="flex";
+}
+async function getMatchPlayers(matchId){
+  const {data,error}=await sb.from("match_players").select("id,user_id,player_name,uid,phone,joined_at").eq("match_id",matchId).order("joined_at",{ascending:true});
+  if(error){console.warn("Players load:",error);return [];}
+  allPlayerCounts[matchId]=(data||[]).length;
+  return data||[];
+}
+async function joinMatch(matchId){
+  if(!currentUser){showAuthPage();return;}
+
+  // Player নিজের Free Fire Gaming UID Match Join করার সময় লিখবে
+  const uidInput=$("joinGameUid");
+  const ffUid=String(uidInput?.value||"").trim();
+
+  if(!ffUid){
+    alert("🎮 Match Join করার জন্য নিজের Free Fire Gaming UID লিখুন।");
+    if(uidInput) uidInput.focus();
+    return;
+  }
+
+  if(!confirm("এই match-এ join করবে? Entry fee wallet থেকে কাটা হবে."))return;
+
+  try{
+    const {data,error}=await sb.rpc("join_match",{
+      p_match_id:matchId,
+      p_user_id:currentUser.id,
+      p_player_name:currentProfile?.username||currentUser.email?.split("@")[0]||"Player",
+      p_uid:ffUid,
+      p_phone:currentProfile?.phone||null
+    });
+    if(error){alert("Join failed: "+error.message);return;}
+
+    alert("🎮 Match joined successfully!\nFree Fire UID: "+ffUid);
+    await loadProfile();
+    await loadMatches();
+    const m=allMatches.find(x=>x.id===matchId);
+    if(m) await openMatch(m);
+  }catch(e){
+    alert("Join failed: "+e.message);
+  }
+}
+
+async function adminLoadMatchPlayersForResult(matchId){
+  const {data,error}=await sb.from("match_players")
+    .select("user_id,player_name,uid,phone")
+    .eq("match_id",matchId)
+    .order("joined_at",{ascending:true});
+  if(error) throw error;
+  return data||[];
+}
+
+function adminResultRow(p,i){
+  return `<tr data-user-id="${esc(p.user_id)}">
+    <td>${esc(p.player_name||"Player")}</td>
+    <td>${esc(p.uid||"No UID")}</td>
+    <td><input type="number" min="0" step="1" value="0" id="resultKills_${i}" oninput="adminCalcPrize(${i})"></td>
+    <td>
+      <select id="resultPosition_${i}" onchange="adminCalcPrize(${i})">
+        <option value="none">None</option>
+        <option value="booyah">🥇 Booyah (+৳70)</option>
+        <option value="second">🥈 2nd (+৳50)</option>
+      </select>
+    </td>
+    <td><strong id="resultPrize_${i}">৳0</strong></td>
+  </tr>`;
+}
+
+function adminCalcPrize(i){
+  const kills=Math.max(0,Number($("resultKills_"+i)?.value||0));
+  const pos=$("resultPosition_"+i)?.value||"none";
+  const positionPrize=pos==="booyah"?70:(pos==="second"?50:0);
+  const total=(kills*10)+positionPrize;
+  $("resultPrize_"+i).textContent=money(total);
+  return total;
+}
+
+async function adminOpenBulkResult(matchId){
+  const players=await adminLoadMatchPlayersForResult(matchId);
+  if(!players.length){alert("এই match-এ কোনো player join করেনি.");return;}
+  const old=$("adminBulkResultModal");
+  if(old) old.remove();
+
+  const modal=document.createElement("div");
+  modal.id="adminBulkResultModal";
+  modal.className="modal";
+  modal.style.display="flex";
+  modal.innerHTML=`<div class="modal-box" style="max-width:900px;width:96%;max-height:90vh;overflow:auto">
+    <button class="close-modal" onclick="document.getElementById('adminBulkResultModal').remove()">×</button>
+    <h2>🏆 Publish All Results</h2>
+    <p>প্রতি Kill = ৳10 | Booyah = ৳70 | 2nd = ৳50</p>
+    <div style="overflow:auto">
+      <table style="width:100%;border-collapse:collapse">
+        <thead><tr><th>Player</th><th>Gaming UID</th><th>Kills</th><th>Position</th><th>Prize</th></tr></thead>
+        <tbody>${players.map(adminResultRow).join("")}</tbody>
+      </table>
+    </div>
+    <div class="modal-actions" style="margin-top:16px">
+      <button class="join-now" onclick="adminPublishAllResults('${matchId}')">🏆 Publish All & Add Balance</button>
+      <button class="results-btn" onclick="document.getElementById('adminBulkResultModal').remove()">Cancel</button>
+    </div>
+  </div>`;
+  document.body.appendChild(modal);
+  window.__adminResultPlayers=players;
+}
+
+async function adminPublishAllResults(matchId){
+  const players=window.__adminResultPlayers||[];
+  if(!players.length){alert("Player list পাওয়া যায়নি.");return;}
+
+  const rows=players.map((p,i)=>{
+    const kills=Math.max(0,Math.floor(Number($("resultKills_"+i)?.value||0)));
+    const position=$("resultPosition_"+i)?.value||"none";
+    const positionPrize=position==="booyah"?70:(position==="second"?50:0);
+    const prize=(kills*10)+positionPrize;
+    return {user_id:p.user_id,player_name:p.player_name||"Player",uid:p.uid||null,kills,position,prize};
+  });
+
+  if(!confirm("সব player-এর result publish করে prize balance-এ add করবে?")) return;
+
+  try{
+    // Recommended: one server-side RPC must do the database update atomically.
+    // This prevents duplicate prize payments and avoids exposing wallet updates to normal users.
+    const {data,error}=await sb.rpc("publish_match_results_bulk",{
+      p_match_id:matchId,
+      p_results:rows
+    });
+    if(error) throw error;
+
+    alert("✅ সব result publish হয়েছে এবং player balance update হয়েছে.");
+    document.getElementById("adminBulkResultModal")?.remove();
+    await loadMatches();
+    await loadResults(matchId);
+  }catch(e){
+    alert("Publish failed: "+(e?.message||e));
+  }
+}
+
+function showMatchResults(matchId){showResultsPage(matchId);}
+async function loadResults(selectedMatchId=null){
+  const box=$("resultsList"); if(!box)return; box.innerHTML='<div class="loading">Loading results...</div>';
+  try{
+    let matches=allMatches;
+    if(!matches.length){const r=await sb.from("matches").select("*").order("created_at",{ascending:false}).limit(100);if(r.error)throw r.error;matches=r.data||[];}
+    const q=await sb.from("match_results").select("*").order("position",{ascending:true});
+    if(q.error)throw q.error;
+    const grouped={};(q.data||[]).forEach(r=>(grouped[r.match_id] ||= []).push(r));
+    const list=matches.filter(m=>grouped[m.id]?.length && (!selectedMatchId || m.id===selectedMatchId));
+    box.innerHTML=list.length?list.map(m=>`<div class="result-card"><div class="match-top"><div class="match-title">${esc(m.title||"Tournament Match")}</div><span class="status closed">RESULT</span></div><div class="match-meta">${esc(m.category||"Match")} • ${esc(dateText(m.match_time))}</div>${grouped[m.id].map((r,i)=>`<div class="result-item"><div class="rank">#${r.position??i+1}</div><div><div class="result-name">${esc(r.player_name||"Winner")}</div><div class="result-sub">Score: ${esc(r.score??0)}</div></div><div class="result-prize">${money(r.prize||0)}</div></div>`).join("")}</div>`).join(""):'<div class="match-empty">No match results published yet.</div>';
+  }catch(e){box.innerHTML=`<div class="error">Results load হয়নি: ${esc(e.message)}</div>`;}
+}
+
+function closeModal(){ $("matchModal").style.display="none"; }
+
+async function loadMatches(){
+  const home=$("homeMatches");
+  const {data,error}=await sb.from("matches").select("*").order("created_at",{ascending:false}).limit(100);
+  if(error){home.innerHTML=`<div class="error">Matches load হয়নি: ${esc(error.message)}</div>`;$("matches").innerHTML=home.innerHTML;return;}
+  allMatches=data||[];
+  allPlayerCounts={};
+  const ids=allMatches.map(m=>m.id).filter(Boolean);
+  if(ids.length){const pr=await sb.from("match_players").select("match_id").in("match_id",ids);if(!pr.error)(pr.data||[]).forEach(x=>allPlayerCounts[x.match_id]=(allPlayerCounts[x.match_id]||0)+1);}
+  $("totalMatches").textContent=allMatches.length;
+  const upcoming=allMatches.filter(m=>String(m.status||"upcoming").toLowerCase()!="closed").length;
+  $("upcomingMatches").textContent=upcoming;
+  home.innerHTML=allMatches.slice(0,3).map(renderMatchCard).join("") || `<div class="match-empty">No matches yet.</div>`;
+  if($("matchPage").classList.contains("active")) renderMatches(allMatches);
+}
+
+window.addEventListener("click",e=>{
+  if(e.target === $("matchModal")) closeModal();
+  if(e.target === $("walletRequestModal")) closeWalletRequestModal();
+});
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const w=$("navWalletBtn");
+  if(w) w.addEventListener("click",e=>{ e.preventDefault(); showWalletPage(); });
+});
+
+async function init(){
+  setAuthMode("login");
+  await refreshSession();
+  await loadMatches();
+  if(!currentUser) showPage("homePage");
+}
+
+sb.auth.onAuthStateChange(async (_event,session)=>{
+  currentUser=session?.user||null;
+  if(currentUser) await loadProfile(); else {currentProfile=null;updateNav();}
+});
+
+init();
+
+</script>
+
+</body>
+</html>
